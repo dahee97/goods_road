@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:goodsroad;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true   # ? data.sql ?? ?? ??
+
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8   # ? ?? ?? ??
+
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 9090
+
+app:
+  cors-allowed-origins: "http://localhost:8080,http://127.0.0.1:8080,http://localhost:63342,http://localhost:63343"
+  jwt-secret: "GoodsRoadSecretKeyForJwtEncoding_ChangeMe"
+  jwt-exp-minutes: 1440
+
